@@ -19,7 +19,7 @@ public class Types {
 	}
 		
 	public <T> void types(java.util.List<T> a) {  // Should be able to prove the third line, given the first
-		//@ assume \typeof(a) == \type(java.util.List<Integer>);
+		//@ assume \typeof(a) == \type(java.util.ArrayList<Integer>);
 		/*@ nullable */ T t = a.get(0);
 		/*@ nullable */ Integer i = (Integer)t; // Should be provable with the assumption
 	}
@@ -36,7 +36,7 @@ public class Types {
 	}
 		
 	public void types1(java.util.List<?> a) {
-		//@ assume \typeof(a) == \type(java.util.List<Integer>);
+		//@ assume \typeof(a) == \type(java.util.ArrayList<Integer>);
 		/*@ nullable */ Integer i = (Integer)a.get(0); // Should be provable with the assumption
 	}
 		
