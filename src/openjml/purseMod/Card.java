@@ -242,7 +242,7 @@ final class Card {
 	        assignable array[*];
 	        ensures (\exists int i; 0 <= i && i < \result.length;
 	                     (\forall int j; 0 <= j && j < i; \result[j] != null && \result[j] == array[j]) &&
-	                     tok.equals(\result[i]) &&
+	                     tok == \result[i] &&
 	                     (\forall int k; i < k && k < \result.length; \result[k] == null));
 	        ensures array.length <= \result.length;
 	        ensures tokenid_occurs(\result, tok.getTokenID());
