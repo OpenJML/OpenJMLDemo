@@ -6,7 +6,7 @@ public class IllegalArgument {
         test();
     }
 
-    //@ pure
+    //@ signals_only IllegalArgumentException; pure // the check throws on purpose (#1380)
     public static void test() {
         //@ check \elemtype(\type(Object)) == \type(boolean);
     }
