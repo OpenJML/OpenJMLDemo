@@ -15,9 +15,9 @@ final class Card {
 	  /*@ spec_public */ byte basic_pin[]=new byte[4]; //-RAC@ in state;
 
 	  	//private 
-	  	/*@ spec_public */ Token loaded[]=new Token[16];   
+	  	/*@ spec_public nullable */ Token loaded[]=new Token[16];   
 	    //private 
-	    /*@ spec_public */ Token payed[]=new Token[16];
+	    /*@ spec_public nullable */ Token payed[]=new Token[16];
 	    
 	    //private
 	  Random random=new Random(0); //-RAC@ in state;
@@ -248,12 +248,12 @@ final class Card {
 	        ensures tokenid_occurs(\result, tok.getTokenID());
 	        signals (Exception) false;                      
 	        */
-	    public static Token[] append(Token[] array, Token tok){
+	    public static /*@ nullable */ Token[] append(/*@ nullable */ Token[] array, Token tok){
 	    	int i;
 	    	for(i=0;i<array.length;i++){
 	    		if (array[i]==null) break;
 	    	}
-	    	Token out[]=array;
+	    	/*@ nullable */ Token out[]=array;
 	    	// error 4
 	    	// fix 4 if (i>array.length) {
 		    if (i>=array.length) {	
@@ -282,7 +282,7 @@ final class Card {
 	                               array[i] != null && array[i].getTokenID() == tokenid);
 	        signals (Exception) false;     
 	     */
-	    public /*@ pure*/ static boolean tokenid_occurs(Token[] array, int tokenid){
+	    public /*@ pure*/ static boolean tokenid_occurs(/*@ nullable */ Token[] array, int tokenid){
 	    	//@ ghost int k = 0;
 	    	//@ loop_invariant i == k && 0<=i && i<=array.length && (\forall int j; 0<=j && j <i; array[j] != null && array[j].getTokenID() != tokenid);
 	    	for(int i=0;i<array.length&&array[i]!=null;i++){

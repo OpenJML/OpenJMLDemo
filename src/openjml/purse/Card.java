@@ -85,9 +85,9 @@ final class Card {
 	   	 */
 	  
 	  	//private 
-	  	/*@ spec_public */ Token loaded[]=new Token[16];   
+	  	/*@ spec_public nullable */ Token loaded[]=new Token[16];   
 	    //private 
-	    /*@ spec_public */ Token payed[]=new Token[16];
+	    /*@ spec_public nullable */ Token payed[]=new Token[16];
 
 	    
 	    // requirements on loaded and payed
@@ -224,12 +224,12 @@ final class Card {
 	        ensures tokenid_occurs(\result, tok.getTokenID());
 	        signals (Exception) false;                      
 	     */
-	    public static Token[] append(Token[] array, Token tok){
+	    public static /*@ nullable */ Token[] append(/*@ nullable */ Token[] array, Token tok){
 	    	int i;
 	    	for(i=0;i<array.length;i++){
 	    		if (array[i]==null) break;
 	    	}
-	    	Token out[]=array;
+	    	/*@ nullable */ Token out[]=array;
 	    	// error 4
 	    	// fix 4 if (i>array.length) {
 		    if (i>=array.length) {	
@@ -256,7 +256,7 @@ final class Card {
 	                               array[i] != null && array[i].getTokenID() == tokenid);
 	        signals (Exception) false;     
 	     */
-	    public /*@ pure*/ static boolean tokenid_occurs(Token[] array, int tokenid){
+	    public /*@ pure*/ static boolean tokenid_occurs(/*@ nullable */ Token[] array, int tokenid){
 	    	for(int i=0;i<array.length&&array[i]!=null;i++){
 	    		if (array[i].getTokenID()==tokenid) return true;
 	    	}	
