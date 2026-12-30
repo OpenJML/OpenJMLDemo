@@ -8,7 +8,7 @@ public class Queue {
     //@ public invariant first <= next ==> size == next - first;
     //@ public invariant first > next ==> size == next + arr.length - first;
 
-    /*@ spec_public @*/ Object[] arr;
+    /*@ spec_public nullable @*/ Object[] arr;
     /*@ spec_public @*/ int size;
     /*@ spec_public @*/ int first;
     /*@ spec_public @*/ int next;
