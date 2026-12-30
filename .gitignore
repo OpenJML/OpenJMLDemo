@@ -5,3 +5,4 @@
 **/*actual-compile
 **/*actual-run
 **/*.class
+**/actual*
